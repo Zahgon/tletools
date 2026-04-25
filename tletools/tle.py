@@ -41,10 +41,7 @@ RAD2DEG = 180. / np.pi
 
 def _conv_year(s):
     """Interpret a two-digit year string."""
-    if isinstance(s, int):
-        return s
-    y = int(s)
-    return y + (1900 if y >= 57 else 2000)
+    pass
 
 
 def _parse_decimal(s):
@@ -143,27 +140,17 @@ class TLE:
     @property
     def epoch(self):
         """Epoch of the TLE, as an :class:`astropy.time.Time` object."""
-        if self._epoch is None:
-            year = np.datetime64(self.epoch_year - 1970, 'Y')
-            day = np.timedelta64(int((self.epoch_day - 1) * 86400 * 10**6), 'us')
-            self._epoch = Time(year + day, format='datetime64', scale='utc')
-        return self._epoch
+        pass
 
     @property
     def a(self):
         """Semi-major axis."""
-        if self._a is None:
-            self._a = (_Earth.k.value / (self.n * np.pi / 43200) ** 2) ** (1/3) / 1000
-        return self._a
+        pass
 
     @property
     def nu(self):
         """True anomaly."""
-        if self._nu is None:
-            # Make sure the mean anomaly is between -pi and pi
-            M = ((self.M + 180) % 360 - 180) * DEG2RAD
-            self._nu = _M_to_nu(M, self.ecc) * RAD2DEG
-        return self._nu
+        pass
 
     @classmethod
     def from_lines(cls, name, line1, line2):
@@ -194,17 +181,12 @@ class TLE:
     @classmethod
     def load(cls, filename):
         """Load multiple TLEs from a file."""
-        if isinstance(filename, str):
-            with open(filename) as fp:
-                return [cls.from_lines(*l012)
-                        for l012 in partition(fp, 3)]
-        else:
-            return [tle for fn in filename for tle in cls.load(fn)]
+        pass
 
     @classmethod
     def loads(cls, string):
         """Load multiple TLEs from a string."""
-        return [cls.from_lines(*l012) for l012 in partition(string.split('\n'), 3)]
+        pass
 
     def to_orbit(self, attractor=_Earth):
         '''Convert to a :class:`poliastro.twobody.orbit.Orbit` around the attractor.
@@ -214,21 +196,13 @@ class TLE:
         ... 2 25544  51.6464 320.1755 0007999  10.9066  53.2893 15.50437522187805"""
         >>> tle = TLE.from_lines(*tle_string.splitlines())
         >>> tle.to_orbit()
-        6788 x 6799 km x 51.6 deg (GCRS) orbit around Earth (♁) at epoch 2019-09-06T01:10:02.796672000 (UTC)
+        6788 x 6799 km x 51.6 deg (GCRS) orbit around Earth (â™�) at epoch 2019-09-06T01:10:02.796672000 (UTC)
         '''
-        return _Orbit.from_classical(
-            attractor=attractor,
-            a=u.Quantity(self.a, u.km),
-            ecc=u.Quantity(self.ecc, u.one),
-            inc=u.Quantity(self.inc, u.deg),
-            raan=u.Quantity(self.raan, u.deg),
-            argp=u.Quantity(self.argp, u.deg),
-            nu=u.Quantity(self.nu, u.deg),
-            epoch=self.epoch)
+        pass
 
     def astuple(self):
         """Return a tuple of the attributes."""
-        return attr.astuple(self)
+        pass
 
     def asdict(self, computed=False, epoch=False):
         """Return a dict of the attributes."""
@@ -255,20 +229,12 @@ class TLEu(TLE):
     @property
     def a(self):
         """Semi-major axis."""
-        if self._a is None:
-            self._a = (_Earth.k.value / self.n.to_value(u.rad/u.s) ** 2) ** (1/3) * u.m
-        return self._a
+        pass
 
     @property
     def nu(self):
         """True anomaly."""
-        if self._nu is None:
-            # Make sure the mean anomaly is between -pi and pi
-            M = ((self.M.to_value(u.rad) + 180) % 360 - 180) * DEG2RAD
-            ecc = self.ecc.to_value(u.one)
-            nu_rad = _M_to_nu(M, ecc)
-            self._nu = nu_rad * RAD2DEG * u.deg
-        return self._nu
+        pass
 
     @classmethod
     def from_lines(cls, name, line1, line2):
@@ -294,12 +260,4 @@ class TLEu(TLE):
 
     def to_orbit(self, attractor=_Earth):
         """Convert to an orbit around the attractor."""
-        return _Orbit.from_classical(
-            attractor=attractor,
-            a=self.a,
-            ecc=self.ecc,
-            inc=self.inc,
-            raan=self.raan,
-            argp=self.argp,
-            nu=self.nu,
-            epoch=self.epoch)
+        pass

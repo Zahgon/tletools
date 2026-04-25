@@ -25,11 +25,11 @@ def M_to_nu(M, ecc):
 
     :param float M: Mean anomaly in radians.
     :param float ecc: Eccentricity.
-    :returns: `nu`, the true anomaly, between -π and π radians.
+    :returns: `nu`, the true anomaly, between -Ï€ and Ï€ radians.
 
     **Warning**
 
-    The mean anomaly must be between -π and π radians.
+    The mean anomaly must be between -Ï€ and Ï€ radians.
     The eccentricity must be less than 1.
 
     **Examples**
@@ -45,7 +45,7 @@ def M_to_nu(M, ecc):
         ...
     AssertionError
     """
-    return _E_to_nu(_M_to_E(M, ecc), ecc)
+    pass
 
 
 def partition(iterable, n, rest=False):
@@ -88,6 +88,4 @@ def partition(iterable, n, rest=False):
 
 def _partition(iterable, n):
     """Partition an iterable into tuples."""
-    it = iter(iterable)
-    z = (it,) * n
-    return zip(*z)
+    pass
